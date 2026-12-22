@@ -117,7 +117,7 @@ if __name__ == "__main__":
     plt.legend()
     plt.title("Check 5: alpha -> 0 (dashed = Parabola with same centreline velocity)")
     plt.show()
-    #plt.savefig("figures/check4_low_alpha.png", dpi=200)
+    plt.savefig("figures/check5_high_alpha.png", dpi=200)
     # TODO Check 5: large alpha (~20) gives a flat core and a wall layer of thickness ~ R/alpha.
 
     # ---- Figures ----
@@ -134,7 +134,7 @@ if __name__ == "__main__":
     plt.title("Fig 1: flow-rate waveform, 72 bpm (synthetic waveform)")
     plt.legend()
     plt.tight_layout()
-    #plt.savefig("figures/fig1_flowrate.png", dpi=200)
+    plt.savefig("figures/fig1_flowrate.png", dpi=200)
 
     # ---- Fig 2: velocity profiles at 4 phases ----
     phases = [(0.14, "peak flow"), (0.25, "decelerating"),
@@ -150,7 +150,7 @@ if __name__ == "__main__":
     plt.title(f"Fig 2: Womersley profiles, 72 bpm, alpha = {womersley_number(1):.2f}")
     plt.legend(fontsize=8)
     plt.tight_layout()
-   # plt.savefig("figures/fig2_profiles.png", dpi=200)
+    plt.savefig("figures/fig2_profiles.png", dpi=200)
 
     # ---- Fig 3: wall shear stress over one cycle ----
     plt.figure(figsize=(6, 4))
@@ -163,7 +163,7 @@ if __name__ == "__main__":
     plt.title("Fig 3: wall shear stress, 72 bpm")
     plt.legend()
     plt.tight_layout()
-    #plt.savefig("figures/fig3_wss.png", dpi=200)
+    plt.savefig("figures/fig3_wss.png", dpi=200)
 
     # ---- Fig 4: same phase, three Womersley numbers (change mu to set alpha) ----
     mu_saved = mu

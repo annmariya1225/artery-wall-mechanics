@@ -62,14 +62,13 @@ def element_stiffness(r1, r2):
     L = r2 - r1
     Ke = np.zeros((2, 2))
     for xi, w in zip(gauss_pts, gauss_wts):
-        # TODO 1: compute N1, N2 and r at this Gauss point
         N1 = (1 - xi) / 2
         N2 = (1 + xi) / 2
         r = N1 * r1 + N2 * r2
-        # TODO 2: build B as a 2x2 numpy array
+
         B = np.array([[-1/L, 1/L],
                       [N1/r, N2/r]])
-        # TODO 3: add this point's contribution:  Ke += B.T @ D @ B * r * w * L/2
+       
         Ke += B.T @ D @ B * r * w * L/2
     return Ke
 
@@ -120,7 +119,7 @@ if __name__ == "__main__":
     ax[1].legend()
     fig.suptitle("Linear FEM vs Lame, p_i = 100 mmHg (placeholder wall properties)")
     fig.tight_layout()
-    fig.savefig("figures/day2_fem_vs_lame.png", dpi=200)
+    fig.savefig("figures/fem_vs_lame.png", dpi=200)
 
     # ---- Convergence study ----
     n_list = [2, 4, 8, 16, 32, 64]
@@ -146,5 +145,5 @@ if __name__ == "__main__":
     plt.xlabel("element size h [mm]"); plt.ylabel("max relative error [-]")
     plt.title("Mesh convergence vs Lame")
     plt.legend(); plt.tight_layout()
-    plt.savefig("figures/day2_convergence.png", dpi=200)
+    plt.savefig("figures/convergence.png", dpi=200)
     plt.show()
